@@ -1,0 +1,36 @@
+---
+/**
+ * Home page — Climate Dashboard
+ *
+ * Renders the ClimateMap React component in client-only mode so that
+ * Leaflet (which needs the DOM) is never executed server-side.
+ *
+ * The PUBLIC_OPENWEATHER_API_KEY env var is consumed inside the React
+ * component via import.meta.env, so it travels with the client bundle.
+ */
+import ClimateMap from "../components/ClimateMap";
+import "../styles/global.css";
+import "maplibre-gl/dist/maplibre-gl.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive map showing real-time climate data and air quality index powered by OpenWeatherMap."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Climate Dashboard</title>
+  </head>
+
+  <body>
+    <!--
+      client:only="react" — Astro skips SSR for this component entirely
+      and hydrates it on the client after the page loads.
+      Required because Leaflet uses browser-only APIs (DOM, window).
+    -->
+    <ClimateMap client:only="react" />
+  </body>
+</html>
